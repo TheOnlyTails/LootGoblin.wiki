@@ -37,4 +37,4 @@ dependencies {
 
 ## Contributing to LootTables
 
-Before contributing, please read the [contribution guidelines](https://github.com/TheOnlyTails/LootTables/blob/main/CONTRIBUTING.md) carefully, and follow the steps in them one-by-one. (Note: A full list of the triage team members can be found here)
+Before contributing, please read the [contribution guidelines](https://github.com/TheOnlyTails/LootTables/blob/main/CONTRIBUTING.md) carefully, and follow the steps in them one-by-one. (Note: A full list of the triage team members can be found [here](https://github.com/TheOnlyTails/LootTables/wiki/Triage-Team))
