@@ -17,7 +17,20 @@ lootTable(LootParameterSets.BLOCK) {
 }
 ```
 
-###### From now on, assume as if every code block is wrapped in the loot table block (unless specified otherwise).
+The generated JSON:
+```json
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1
+    }
+  ]
+}
+``` 
+
+
+###### From now on, assume as if every code block is wrapped in the loot table block (unless specified otherwise), and the generated JSON is after the `rolls` field.
 
 ## Loot Entries
 
@@ -34,6 +47,32 @@ pool {
 }
 ```
 
+The generated JSON:
+```json
+"entries": [
+  {
+    "type": "minecraft:item",
+    "name": "minecraft:stick"
+  },
+  {
+    "type": "minecraft:tag",
+    "name": "minecraft:planks",
+    "expand": true
+  },
+  {
+    "type": "minecraft:loot_table",
+    "name": "minecraft:grass_block"
+  },
+  {
+    "type": "minecraft:dynamic",
+    "name": "minecraft:contents"
+  },
+  {
+    "type": "minecraft:empty"
+  }
+]
+```
+
 ## Loot Conditions
 
 [Loot Conditions](https://minecraft.fandom.com/wiki/Predicate) can be applied to both loot pools and loot entries. Some take special values, most notably a type of predicate (although, some conditions take numerical values, like percentages, or no parameters at all).
@@ -42,11 +81,32 @@ Here's how you apply a condition to a loot pool and a loot entry:
 ```kotlin
 pool {
     itemEntry(Items.STICK) {
-        condition { hasSilkTouch() }
+        condition { randomChance(0.1f) }
     }
 
     condition { survivesExplosion() }
 }
+```
+
+The generated JSON:
+```json
+"entries": [
+  {
+    "type": "minecraft:item",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.1
+      }
+    ],
+    "name": "minecraft:stick"
+  }
+],
+"conditions": [
+  {
+    "condition": "minecraft:survives_explosion"
+  }
+]
 ```
 
 ## Loot Functions
@@ -62,6 +122,27 @@ pool {
 
     function { setConstantCount(2) } // this is a shortened form of setCount(constantCount(2))
 }
+```
+
+The generated JSON:
+```json
+"entries": [
+  {
+    "type": "minecraft:item",
+    "functions": [
+      {
+        "function": "minecraft:explosion_decay"
+      }
+    ],
+    "name": "minecraft:stick"
+  }
+],
+"functions": [
+  {
+    "function": "minecraft:set_count",
+    "count": 2
+  }
+]
 ```
 
 ## Miscellaneous
