@@ -29,7 +29,7 @@ pool {
     itemEntry(Items.STICK /* this is an example item, of course */)
     tagEntry(ItemTags.PLANKS)
     tableEntry(ResourceLocation("grass_block"))
-    dynamicEntry()
+    dynamicEntry(ShulkerBoxBlock.CONTENTS) // I couldn't find any other example of this being used in vanilla.
     emptyEntry()
 }
 ```
