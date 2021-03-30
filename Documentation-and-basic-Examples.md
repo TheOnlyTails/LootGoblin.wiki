@@ -37,11 +37,14 @@ The generated JSON:
 There are multiple types of [loot entries](https://minecraft.fandom.com/wiki/Loot_table#Tags) - some support loot functions, and some don't.
 To create a new loot entry, choose which type you want: `item`, `tag`, `loot_table`, `dynamic`, `alternatives` or `empty`.
 
+##### Important note: By default, the functions that create the entries also add them to the enclosing pool, which is not ideal if you want to create an `alternatives` entry. If you want to use the entry without adding it to the pool, set the optional parameter `addToPool` to `false`.
+
 ```kotlin
 pool {
     itemEntry(Items.STICK /* this is an example item, of course */)
     tagEntry(ItemTags.PLANKS)
     tableEntry(ResourceLocation("grass_block"))
+    alternativesEntry(itemEntry(Items.STICK, addToPool = false))
     dynamicEntry(ShulkerBoxBlock.CONTENTS) // I couldn't find any other example of this being used in vanilla.
     emptyEntry()
 }
@@ -62,6 +65,15 @@ The generated JSON:
   {
     "type": "minecraft:loot_table",
     "name": "minecraft:grass_block"
+  },
+  {
+    "type": "minecraft:alternatives",
+    "children": [
+      {
+        "type": "minecraft:item",
+        "name": "minecraft:stick"
+      }
+    ]
   },
   {
     "type": "minecraft:dynamic",
