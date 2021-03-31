@@ -37,6 +37,8 @@ The generated JSON:
 There are multiple types of [loot entries](https://minecraft.fandom.com/wiki/Loot_table#Tags) - some support loot functions, and some don't.
 To create a new loot entry, choose which type you want: `item`, `tag`, `loot_table`, `dynamic`, `alternatives` or `empty`.
 
+To set the weight and quality of an entry, you can either use the explicit `setWeight` and `setQuality` methods, or you can pass them in as optional parameters (by default, `weight` is 1 and `quality` is 0).
+
 ##### Important note: By default, the functions that create the entries also add them to the enclosing pool, which is not ideal if you want to create an `alternatives` entry. If you want to use the entry without adding it to the pool, set the optional parameter `addToPool` to `false`.
 
 ```kotlin
@@ -46,7 +48,7 @@ pool {
     tableEntry(ResourceLocation("grass_block"))
     alternativesEntry(itemEntry(Items.STICK, addToPool = false))
     dynamicEntry(ShulkerBoxBlock.CONTENTS) // I couldn't find any other example of this being used in vanilla.
-    emptyEntry()
+    emptyEntry(weight = 2, quality = 2)
 }
 ```
 
@@ -80,7 +82,9 @@ The generated JSON:
     "name": "minecraft:contents"
   },
   {
-    "type": "minecraft:empty"
+    "type": "minecraft:empty",
+    "weight": 2,
+    "quality": 2
   }
 ]
 ```
