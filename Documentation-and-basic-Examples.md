@@ -171,4 +171,4 @@ Here are some extra utility functions put into the library:
 
 - `intClamper`, `intClamperLower` and `intClamperUpper` - create `IntClampers` with both bounds, just a lower bound, or just an upper bound.
 
-- `setConstantCount` - instead of having to create a `setCount` condition and immediately pass in a constant range, just pass in the constant range value.
+- `setConstantCount`, `setBinomialCount` and `setRandomCount` - instead of having to create a `setCount` condition and immediately pass in a range, just pass in the parameters of that range.
