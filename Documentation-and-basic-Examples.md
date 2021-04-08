@@ -165,7 +165,7 @@ The generated JSON:
 
 Here are some extra utility functions put into the library:
 
-- `hasSilkTouch` - creates the condition that checks whether the breaking tool has silk touch applied or not, saving you the hassle of making it yourself.
+- `hasSilkTouch` - creates the condition that checks whether the breaking tool has silk touch applied or not, saving you the hassle of making it yourself (Note: this is a property, note a function).
 
 - `function` and `condition` - you can use the vararg versions of those to add multiple functions/conditions to a pool/entry.
 
