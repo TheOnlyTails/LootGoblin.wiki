@@ -12,11 +12,11 @@ It's simple! LootTables is stored here, on GitHub, and you can access it in your
 #### For Gradle/Groovy (`build.gradle`):
 ```groovy
 repositories {
-    maven { url 'https://jitpack.io' }
+    mavenCentral()
 }
 
 dependencies {
-    implementation fg.deobf(project.dependencies.create(group: "com.github.TheOnlyTails", name: "LootTables", version: VERSION) {
+    implementation fg.deobf(project.dependencies.create(group: "com.theonlytails", name: "loottables", version: VERSION) {
 	transitive = false
     })
 }
@@ -30,7 +30,7 @@ repositories {
 
 dependencies {
     implementation(project.the<DependencyManagementExtension>()
-	.deobf(project.dependencies.create(group = "com.github.TheOnlyTails", name = "LootTables", version = VERSION)
+	.deobf(project.dependencies.create(group = "com.theonlytails", name = "loottables", version = VERSION)
 		.apply {
 			isTransitive = false
 		}
