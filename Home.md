@@ -16,27 +16,22 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf(project.dependencies.create(group: "com.theonlytails", name: "loottables", version: VERSION) {
-	transitive = false
-    })
+    implementation group: "com.theonlytails", name: "loottables", version: VERSION
 }
 ```
+
 
 #### For Gradle/Kotlin (`build.gradle.kts`):
 ```kotlin
 repositories {
-    maven(url = "https://jitpack.io")
+    mavenCentral()
 }
 
 dependencies {
-    implementation(project.the<DependencyManagementExtension>()
-	.deobf(project.dependencies.create(group = "com.theonlytails", name = "loottables", version = VERSION)
-		.apply {
-			isTransitive = false
-		}
-	))
+    implementation(group = "com.theonlytails", name = "loottables", version = VERSION)
 }
 ```
+
 
 ## Contributing to LootTables
 
