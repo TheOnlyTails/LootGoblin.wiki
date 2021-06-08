@@ -6,8 +6,7 @@ LootTables is a [Kotlin](https://kotl.in) wrapper and DSL for the loot table cre
 
 It's simple! LootTables is stored here, on GitHub, and you can access it in your projects using [JitPack](https://jitpack.io), like this:
 
-###### Don't forget to replace the VERSION key with this version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.theonlytails/loottables/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.theonlytails/loottables)
-
+###### Don't forget to replace the VERSION key with this version: ![Maven metadata URL](https://img.shields.io/maven-metadata/v?color=blue&label=maven%20central&logo=gradle&metadataUrl=https%3A%2F%2Fs01.oss.sonatype.org%2Fservice%2Flocal%2Frepositories%2Freleases%2Fcontent%2Fcom%2Ftheonlytails%2Floottables%2Fmaven-metadata.xml&style=flat)
 
 #### For Gradle/Groovy (`build.gradle`):
 ```groovy
@@ -16,21 +15,28 @@ repositories {
 }
 
 dependencies {
-    implementation group: "com.theonlytails", name: "loottables", version: VERSION
+    def lootTables = fg.deobf(project.dependencies.create(group: "com.theonlytails", name: "loottables", version: VERSION) {
+	    transitive = false
+    })
+    
+    implementation fg.deobf(lootTables)
 }
 ```
 
-
-#### For Gradle/Kotlin (`build.gradle.kts`):
+#### Gradle/Kotlin
 ```kotlin
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation(group = "com.theonlytails", name = "loottables", version = VERSION)
+    val lootTables = project.dependencies.create(group = "com.theonlytails", name = "loottables", version = VERSION)
+		.apply { isTransitive = false }
+
+    implementation(project.the<DependencyManagementExtension>().deobf(lootTables))
 }
 ```
+The `isTransitive` property is added to make sure the library is imported correctly.
 
 
 ## Contributing to LootTables
