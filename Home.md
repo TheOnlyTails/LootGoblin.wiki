@@ -4,9 +4,9 @@ LootTables is a [Kotlin](https://kotl.in) wrapper and DSL for the loot table cre
 
 ## Setting up
 
-It's simple! LootTables is stored here, on GitHub, and you can access it in your projects using [JitPack](https://jitpack.io), like this:
+It's simple! LootTables is uploaded to the Maven Central Repository, and you can access it in your projects using the `mavenCentral()` method, like so:
 
-###### Don't forget to replace the VERSION key with this version: ![Maven metadata URL](https://img.shields.io/maven-metadata/v?color=blue&label=maven%20central&logo=gradle&metadataUrl=https%3A%2F%2Fs01.oss.sonatype.org%2Fservice%2Flocal%2Frepositories%2Freleases%2Fcontent%2Fcom%2Ftheonlytails%2Floottables%2Fmaven-metadata.xml&style=flat)
+_Don't forget to replace the VERSION key with this version_: [![Maven metadata URL](https://img.shields.io/maven-metadata/v?color=blue&label=maven%20central&logo=gradle&metadataUrl=https%3A%2F%2Fs01.oss.sonatype.org%2Fservice%2Flocal%2Frepositories%2Freleases%2Fcontent%2Fcom%2Ftheonlytails%2Floottables%2Fmaven-metadata.xml&style=flat)](https://search.maven.org/artifact/com.theonlytails/loottables)
 
 #### For Gradle/Groovy (`build.gradle`):
 ```groovy
