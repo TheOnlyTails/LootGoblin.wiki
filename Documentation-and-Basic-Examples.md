@@ -1,5 +1,3 @@
-# Documentation and basic Examples
-
 Here is some example code that explains how to use LootTables.
 
 ## Loot Tables and Loot Pools
