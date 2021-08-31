@@ -28,7 +28,7 @@ The generated JSON:
 ``` 
 
 
-###### From now on, assume as if every code block is wrapped in the loot table block (unless specified otherwise), and the generated JSON is after the `rolls` field.
+*From now on, assume as if every code block is wrapped in the loot table block (unless specified otherwise), and the generated JSON is after the `rolls` field.*
 
 ## Loot Entries
 
@@ -37,7 +37,7 @@ To create a new loot entry, choose which type you want: `item`, `tag`, `loot_tab
 
 To set the weight and quality of an entry, you can either use the explicit `setWeight` and `setQuality` methods, or you can pass them in as optional parameters (by default, `weight` is 1 and `quality` is 0).
 
-##### Important note: By default, the functions that create the entries also add them to the enclosing pool, which is not ideal if you want to create an `alternatives` entry. If you want to use the entry without adding it to the pool, set the optional parameter `addToPool` to `false`.
+*Important note: By default, the functions that create the entries also add them to the enclosing pool, which is not ideal if you want to create an `alternatives` entry. If you want to use the entry without adding it to the pool, set the optional parameter `addToPool` to `false`.*
 
 ```kotlin
 pool {
