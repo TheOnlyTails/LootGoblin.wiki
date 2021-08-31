@@ -1,8 +1,8 @@
-Here is some example code that explains how to use LootTables.
+Here is some example code that explains how to use LootGoblin.
 
 ## Loot Tables and Loot Pools
 
-To create a `LootTable`, all you need to do is call the `lootTable` function (or `lootTableBuilder` for a `LootTable.Builder`), and pass in the parameter set you want (the `LootParameterSets` class contains the vanilla sets).
+To create a `LootTable`, all you need to do is call the `lootTable` function (or `lootTableBuilder` for a `LootTable.Builder`) and pass in the parameter set you want (the `LootParameterSets` class contains the vanilla sets).
 To add a `LootPool` to that loot table, call `pool` inside the `lootTable` function block.
 
 The rolls field of the loot pool is set as an optional parameter of `pool`, which is by default `1`.
