@@ -1,4 +1,6 @@
-Here is some example code that explains how to use LootGoblin.
+Here are some explanations and examples on how to use LootGoblin.
+
+For the API docs, visit https://lootgoblin.theonlytails.com/.
 
 ## Loot Tables and Loot Pools
 
@@ -167,8 +169,8 @@ Here are some extra utility functions put into the library:
 
 - `function` and `condition` - you can use the vararg versions of those to add multiple functions/conditions to a pool/entry.
 
-- `constantRange`, `randomValueRange`, and `binomialRange` - create the 3 implementations of `IRandomRange`.
+- `constantRange`, `uniformGenerator`, and `binomialRange` - create the 3 implementations of `NumberProvider`.
 
-- `intClamper`, `intClamperLower` and `intClamperUpper` - create `IntClampers` with both bounds, just a lower bound, or just an upper bound.
+- `intClamper`, `intClamperLower`,`intClamperUpper` and `intValue` - create `IntClampers` with both bounds, just a lower bound, just an upper bound, or an exact value.
 
-- `setConstantCount`, `setBinomialCount` and `setRandomCount` - instead of having to create a `setCount` condition and immediately pass in a range, just pass in the parameters of that range.
+- `setConstantCount`, `setBinomialCount` and `setUniformCount` - instead of having to create a `setCount` function and immediately pass in a range, just pass in the parameters of that range.
